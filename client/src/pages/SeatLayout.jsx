@@ -23,16 +23,6 @@ const SeatLayout = () => {
   const [show, setShow] = useState(null);
 
   const navigate = useNavigate();
-  const getShow = async () => {
-    const show = dummyShowsData.find((show) => show._id === id);
-    if (show) {
-      setShow({
-        movie: show,
-        dateTime: dummyDateTimeData,
-      });
-    }
-  };
-
   const handleSeatClick = (seatId) => {
     if (!selectedTime) {
       return toast("Please select time first");
@@ -70,8 +60,11 @@ const SeatLayout = () => {
   );
 
   useEffect(() => {
-    getShow();
-  }, []);
+    const movie = dummyShowsData.find((item) => item._id === id);
+    if (movie) {
+      setShow({ movie, dateTime: dummyDateTimeData });
+    }
+  }, [id]);
 
   return show ? (
     <div className="flex flex-col md:flex-row px-6 md:px-16 lg:px-40 py-30 md:pt-50">

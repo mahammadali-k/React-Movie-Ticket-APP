@@ -12,17 +12,12 @@ const MovieDetails = () => {
     const {id} = useParams();
     const [show,setShow] =useState(null)
 
-    const getShow = async ()=>{
-        const show = dummyShowsData.find(show=>show._id===id)
+    useEffect(()=>{
+        const movie = dummyShowsData.find(item=>item._id===id)
         setShow({
-            movie:show,
+            movie,
             dateTime: dummyDateTimeData
         })
-    
-    }
-
-    useEffect(()=>{
-        getShow();
     },[id])
 
     return show ? (
