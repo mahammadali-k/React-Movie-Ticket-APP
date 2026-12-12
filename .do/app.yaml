@@ -1,0 +1,20 @@
+name: movie-ticket-app
+region: fra
+static_sites:
+  - name: web
+    github:
+      repo: mahammadali-k/React-Movie-Ticket-APP
+      branch: main
+      deploy_on_push: false
+    source_dir: client
+    environment_slug: node-js
+    build_command: npm run build
+    output_dir: dist
+    catchall_document: index.html
+ingress:
+  rules:
+    - component:
+        name: web
+      match:
+        path:
+          prefix: /
